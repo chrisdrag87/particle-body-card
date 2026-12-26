@@ -1,0 +1,1 @@
+{ "name": "particle-body-card", "version": "0.1.0", "description": "Your body, sleep, steps and brushing as living particles in Home Assistant", "type": "module", "license": "MIT", "private": true, "scripts": { "build": "node build.mjs" }, "devDependencies": { "esbuild": "^0.25.0" } }
