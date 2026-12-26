@@ -24,7 +24,7 @@ class ParticleBodyCard extends HTMLElement {
     const T = pick('auto', document.documentElement.lang), device = integration => ({ device: { filter: { integration } } });
     return {
       schema: [
-        { name: 'phone', selector: device('mobile_app') }, { name: 'person', selector: { entity: { filter: { domain: 'person' } } } }, { name: 'watch', selector: device('mobile_app') }, { name: 'toothbrush', selector: device('oralb') },
+        { name: 'phone', selector: device('mobile_app') }, { name: 'person', selector: { entity: { filter: { domain: 'person' } } } }, { name: 'figure', default: 'man', selector: { select: { mode: 'dropdown', options: ['man', 'woman'].map(value => ({ value, label: T.editor[value] })) } } }, { name: 'watch', selector: device('mobile_app') }, { name: 'toothbrush', selector: device('oralb') },
         { name: 'hide', selector: { select: { multiple: true, options: Object.keys(VIEWS).map(value => ({ value, label: T.names[value] })) } } }, { name: 'show_map', selector: { boolean: {} } }, { name: 'brush_guide', default: true, selector: { boolean: {} } },
         { name: 'look', type: 'expandable', flatten: true, title: T.editor.look, schema: [{ name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: 'Auto' }, { value: 'en', label: 'English' }, { value: 'nb', label: 'Norsk' }] } } }, { name: 'height', selector: { number: { min: 480, max: 1200, step: 10, mode: 'box' } } }, { name: 'particles', selector: { number: { min: 800, max: 4000, step: 100, mode: 'slider' } } }, { name: 'flat', selector: { boolean: {} } }] },
         { name: 'sensors', type: 'expandable', flatten: true, title: T.editor.sensors, schema: FIELDS.map(name => ({ name, selector: { entity: { filter: { domain: 'sensor' } } } })) }
@@ -117,7 +117,7 @@ class ParticleBodyCard extends HTMLElement {
     const at = f => this.changed(f) ? this.when(this.changed(f)) : '';
     const out = {
       bpm: n('heart_rate'), hard, place: person ? T.since(place, this.when(Date.parse(person.last_changed))) : '',
-      shape: { week, rings: [share(move, goal || 500), share(exercise, n('exercise_goal') || 30), share(stand, n('stand_goal') || 12)], sleep, phone: phone ?? 0, watch: watch ?? 0, clock: this.digits(), weight: (weight || 0) / (/lb|st/.test(weightUnit) ? 290 : 130), home: person?.state === 'home', brushed, pressure: seconds, guide: guide && left > 0 },
+      shape: { woman: this.config.figure === 'woman', week, rings: [share(move, goal || 500), share(exercise, n('exercise_goal') || 30), share(stand, n('stand_goal') || 12)], sleep, phone: phone ?? 0, watch: watch ?? 0, clock: this.digits(), weight: (weight || 0) / (/lb|st/.test(weightUnit) ? 290 : 130), home: person?.state === 'home', brushed, pressure: seconds, guide: guide && left > 0 },
       sleep: { big: sleep ? mmss(sleep) : null, title: T.sleepTitle, unit: sleep ? T.hours : T.noSleep, note: sleep ? (sleep >= 420 ? T.sleepGood : T.sleepShort) : T.sleepNone, rows: [[T.deep, this.span(this.minutes('sleep_deep'))], [T.rem, this.span(this.minutes('sleep_rem'))], [T.light, this.span(this.minutes('sleep_light'))]] },
       teeth: {
         big: brushed || guide ? mmss(brushed) : null, unit: T.of2, title: ready ? T.ready : on ? (left > 0 ? T.zones[quarter] : T.brushing) : session ? T.teethTitle(this.when(session.t)) : T.teethPlain,
@@ -162,7 +162,7 @@ class ParticleBodyCard extends HTMLElement {
     const top = 52, H = this.bodyH = Math.min(660, V - top - 34); this.bodyY = top + (V - top - 34 - H) / 2; this.zoom ??= H / BODY; const box = this.q('.body'); box.style.transform = `scale(${s}) translateX(-195px)`; box.style.height = V + 'px'; this.q('.air').style.height = Math.round(h * .445) + 'px'; this.still = 0; this.tags();
   }
   tags() {
-    if (!this.now || !this.bodyH) return; const H = this.bodyH, Y = this.bodyY, T = this.T, box = this.q('.tags'), layout = [this.views, H, Y, this.norsk].join('|');
+    if (!this.now || !this.bodyH) return; const H = this.bodyH, Y = this.bodyY, T = this.T, box = this.q('.tags'), layout = [this.views, H, Y, this.norsk, this.config.figure].join('|');
     if (layout !== this.layout) {
       this.layout = layout; let lines = '';
       box.innerHTML = this.views.filter(v => VIEWS[v][1]).map(v => { const [color, side, at, px, py] = VIEWS[v], L = side === 'l', y = Math.max(34, Y + at * H), edge = T.names[v].length * 7.3 + 8, x = L ? 20 + edge : 370 - edge, ax = 195 + px * H, ay = Y + py * H; lines += `<path d="M${x} ${y + 9}h${L ? 10 : -10}L${ax} ${ay}" stroke="${color}" opacity=".6"/><circle cx="${ax}" cy="${ay}" r="3.5" fill="${color}"/>`; return `<button class="tag ${side}" data-v="${v}" style="top:${y}px;${L ? 'left' : 'right'}:20px"><span>${T.names[v]}</span><b style="color:${color}"></b></button>`; }).join('');

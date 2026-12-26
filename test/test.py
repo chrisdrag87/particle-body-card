@@ -45,6 +45,11 @@ def rejects_a_broken_config_with_a_clear_message(b):
 def changing_the_config_changes_the_sensors(b):
     p = Bench(b).make(); p.js("()=>K.setConfig({...K.config,heart_rate:'sensor.alex_phone_resting_heart_rate',hide:['weight']})"); p.wait(80); assert p.js('()=>K.now.heart.big') == '58' and 'weight' not in p.js('()=>K.views'); p.js("()=>K.setConfig({...K.config,height:700,particles:900,flat:true})"); p.wait(100); assert p.js('()=>[K.points.length,Math.round(K.getBoundingClientRect().height)]')[0] == 3600; p.done()
 @test
+def both_figures_stand_inside_the_picture(b):
+    p = Bench(b); r = {}
+    for f in ('man', 'woman'): p.make(config={'figure': f}); r[f] = p.js("()=>{const a=K.shape('body'),w=[];for(let i=0;i<K.count;i++){if([...a.slice(i*4,i*4+4)].some(x=>!Number.isFinite(x)))return null;const y=a[i*4+1]/556+.5;if(y>.35&&y<.39&&Math.abs(a[i*4])<50)w.push(Math.abs(a[i*4]))}return Math.max(...w)}")
+    assert r['woman'] < r['man'] - 8, r; p.done()
+@test
 def hiding_the_open_view_goes_back_to_the_body(b):
     p = Bench(b).make(); p.js("()=>{K.open('weight');K.ids={...K.ids};delete K.ids.weight;K.update()}"); assert p.js('()=>K.selected') == 'body'; p.done()
 @test

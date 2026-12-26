@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (2026-12-26)
+
+- Choose between two figures: a man or a woman
+
 ## 0.1.0 (2026-12-26)
 
 The first release.

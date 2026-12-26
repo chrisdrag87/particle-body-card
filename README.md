@@ -57,7 +57,9 @@ The card reads sensors that are already in Home Assistant. A view without a sens
 | **Steps** | Seven towers, one for each day | The number for each day |
 | **Location** | A house, lit when you are home | A map, if you turn it on |
 
-**Touch the body** to push the particles aside. **Drag sideways** in any other view to turn the model.
+![The body as a man and as a woman](docs/figures.png)
+
+Choose the figure in the settings. **Touch the body** to push the particles aside. **Drag sideways** in any other view to turn the model.
 
 ## The brushing guide
 
@@ -87,6 +89,7 @@ Everything can be set in the card editor. These are the names in YAML:
 | `watch` | | Your watch, if it is a device of its own |
 | `toothbrush` | | Your Oral-B toothbrush |
 | `person` | | Shows if you are home, and since when |
+| `figure` | `man` | The body: `man` or `woman` |
 | `hide` | `[]` | Views to leave out: `sleep`, `teeth`, `heart`, `oxygen`, `activity`, `watch`, `weight`, `phone`, `steps`, `home` |
 | `show_map` | `false` | Shows a map under the house |
 | `map_card` | | The configuration of another map card to use instead |
@@ -146,7 +149,7 @@ active_energy: sensor.my_watch_active_calories
 move_goal: input_number.move_goal
 ```
 
-Two people side by side: add one card for each, with their own phone. The card needs a height of about 600 pixels to look its best.
+Two people side by side: add one card for each, with their own phone and figure. The card needs a height of about 600 pixels to look its best.
 
 ## Troubleshooting
 

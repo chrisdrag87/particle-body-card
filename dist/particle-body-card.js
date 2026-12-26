@@ -1,4 +1,4 @@
-/* particle-body-card 0.1.0, MIT. Fonts: subsets of Saira and Big Shoulders, SIL Open Font License 1.1 (see src/fonts/OFL.txt). */
+/* particle-body-card 0.2.0, MIT. Fonts: subsets of Saira and Big Shoulders, SIL Open Font License 1.1 (see src/fonts/OFL.txt). */
 
 // src/shapes.js
 var BODY = 556;
@@ -51,6 +51,14 @@ var HEAD = [[0, 0, 0, 4e-3, 6e-3], [0.012, 0, 0, 0.034, 0.04], [0.045, 0, 0, 0.0
 var TORSO = [[0.16, 0, -4e-3, 0.034, 0.034], [0.176, 0, -4e-3, 0.078, 0.044], [0.196, 0, -2e-3, 0.112, 0.056], [0.22, 0, 0, 0.122, 0.066], [0.26, 0, 4e-3, 0.124, 0.076], [0.33, 0, 4e-3, 0.104, 0.066], [0.385, 0, 0, 0.094, 0.06], [0.44, 0, -2e-3, 0.103, 0.066], [0.49, 0, -6e-3, 0.108, 0.07], [0.53, 0, -6e-3, 0.1, 0.066]];
 var ARM = [[0.176, 0.1, 0, 0.012, 0.02], [0.19, 0.116, 0, 0.03, 0.034], [0.212, 0.13, 0, 0.034, 0.038], [0.245, 0.143, 0, 0.034, 0.037], [0.3, 0.153, -4e-3, 0.027, 0.029], [0.36, 0.158, 0, 0.022, 0.024], [0.41, 0.162, 0.01, 0.023, 0.024], [0.49, 0.163, 0.028, 0.015, 0.017], [0.52, 0.163, 0.034, 0.018, 0.023], [0.56, 0.16, 0.04, 0.011, 0.016]];
 var LEG = [[0.5, 0.054, -4e-3, 0.05, 0.062], [0.56, 0.056, 0, 0.052, 0.06], [0.66, 0.057, 2e-3, 0.041, 0.046], [0.73, 0.057, 4e-3, 0.032, 0.035], [0.79, 0.058, -6e-3, 0.036, 0.041], [0.88, 0.057, -4e-3, 0.022, 0.026], [0.945, 0.057, 0, 0.019, 0.024], [0.975, 0.06, 0.022, 0.026, 0.052], [1, 0.062, 0.03, 0.029, 0.06]];
+var MAN = { head: HEAD, torso: TORSO, arm: ARM, leg: LEG };
+var WOMAN = {
+  head: [[6e-3, 0, 0, 4e-3, 6e-3], [0.018, 0, 0, 0.029, 0.036], [0.048, 0, 0, 0.042, 0.053], [0.08, 0, 4e-3, 0.038, 0.049], [0.106, 0, 0.01, 0.024, 0.032], [0.124, 0, 5e-3, 0.018, 0.021], [0.16, 0, -3e-3, 0.021, 0.024]],
+  hair: [[-6e-3, 0, -8e-3, 0.012, 0.014], [0.01, 0, -8e-3, 0.044, 0.048], [0.04, 0, -0.012, 0.06, 0.06], [0.085, 0, -0.022, 0.061, 0.052], [0.13, 0, -0.032, 0.068, 0.04], [0.17, 0, -0.04, 0.072, 0.03], [0.198, 0, -0.044, 0.06, 0.02], [0.21, 0, -0.046, 0.044, 0.012]],
+  torso: [[0.16, 0, -3e-3, 0.021, 0.024], [0.178, 0, -4e-3, 0.052, 0.034], [0.196, 0, -2e-3, 0.082, 0.044], [0.22, 0, 2e-3, 0.09, 0.054], [0.252, 0, 0.014, 0.092, 0.07], [0.274, 0, 0.018, 0.09, 0.076], [0.3, 0, 8e-3, 0.078, 0.06], [0.34, 0, 2e-3, 0.063, 0.05], [0.368, 0, 0, 0.058, 0.047], [0.41, 0, -3e-3, 0.08, 0.058], [0.45, 0, -8e-3, 0.104, 0.072], [0.488, 0, -0.012, 0.117, 0.08], [0.53, 0, -8e-3, 0.112, 0.072]],
+  arm: [[0.178, 0.072, 0, 0.01, 0.016], [0.192, 0.087, 0, 0.022, 0.027], [0.214, 0.099, 0, 0.025, 0.03], [0.25, 0.111, 0, 0.024, 0.028], [0.3, 0.123, -4e-3, 0.019, 0.022], [0.36, 0.135, 0, 0.017, 0.019], [0.41, 0.148, 0.01, 0.018, 0.019], [0.49, 0.163, 0.026, 0.011, 0.013], [0.52, 0.166, 0.032, 0.014, 0.019], [0.56, 0.166, 0.038, 8e-3, 0.012]],
+  leg: [[0.5, 0.06, -8e-3, 0.057, 0.072], [0.56, 0.06, 0, 0.053, 0.063], [0.66, 0.054, 2e-3, 0.037, 0.044], [0.73, 0.05, 4e-3, 0.027, 0.032], [0.79, 0.051, -6e-3, 0.032, 0.038], [0.88, 0.048, -4e-3, 0.017, 0.021], [0.945, 0.047, 0, 0.014, 0.019], [0.975, 0.049, 0.02, 0.02, 0.044], [1, 0.051, 0.027, 0.023, 0.052]]
+};
 var DIGITS = [[7, 5, 5, 5, 7], [2, 6, 2, 2, 7], [7, 1, 7, 4, 7], [7, 1, 7, 1, 7], [5, 5, 7, 1, 1], [7, 4, 7, 1, 7], [7, 4, 7, 5, 7], [7, 1, 1, 1, 1], [7, 5, 7, 5, 7], [7, 5, 7, 1, 7]];
 var SIZE = { upper: { wide: [9.8, 10.4, 6.8, 7.1, 7.6, 6.6, 8.6], deep: [11, 11.4, 9, 9, 8, 6.2, 7], tall: [7, 7.5, 8, 8.6, 10, 9.2, 10.8] }, lower: { wide: [10.6, 11.2, 7.1, 7, 6.9, 5.9, 5.4], deep: [10.4, 10.6, 8.2, 7.9, 7.7, 6.3, 6], tall: [7, 7.4, 8, 8.6, 10.6, 9.2, 8.8] } };
 var OPEN = 42 * Math.PI / 180;
@@ -108,15 +116,18 @@ var unit = (v) => {
   return v.map((x) => x / l);
 };
 var SHAPES = {
-  body: () => cloud((u, i) => {
-    if (u < 0.045) {
-      FLAG[i] = 1;
-      const p = heartCurve(rnd() * TAU, Math.sqrt(rnd()) * 0.95);
-      return [10 + p[0], -132 + p[1], 28 + rnd() * 8, 1.5];
-    }
-    const w = rnd(), part = w < 0.13 ? HEAD : w < 0.45 ? TORSO : w < 0.65 ? ARM : LEG, side = w >= 0.45 ? sgn() : 1, top = part[0][0], end = part[part.length - 1][0], y = Math.round((top + rnd() * (end - top)) * 118) / 118, g = between(part, Math.min(end, Math.max(top, y))), a = rnd() * TAU;
-    return [(side * g[1] + g[3] * Math.cos(a)) * BODY, (y - 0.5) * BODY, (g[2] + g[4] * Math.sin(a)) * BODY, 0.55 + rnd() * 0.4];
-  }),
+  body: (d) => {
+    const B = d.woman ? WOMAN : MAN;
+    return cloud((u, i) => {
+      if (u < 0.045) {
+        FLAG[i] = 1;
+        const p = heartCurve(rnd() * TAU, Math.sqrt(rnd()) * 0.95);
+        return [10 + p[0], -132 + p[1], 28 + rnd() * 8, 1.5];
+      }
+      const w = rnd(), part = w < (B.hair ? 0.22 : 0.13) ? B.hair && rnd() < 0.66 ? B.hair : B.head : w < 0.45 ? B.torso : w < 0.65 ? B.arm : B.leg, side = w >= 0.45 ? sgn() : 1, top = part[0][0], end = part[part.length - 1][0], y = Math.round((top + rnd() * (end - top)) * 118) / 118, g = between(part, Math.min(end, Math.max(top, y))), a = rnd() * TAU;
+      return [(side * g[1] + g[3] * Math.cos(a)) * BODY, (y - 0.5) * BODY, (g[2] + g[4] * Math.sin(a)) * BODY, 0.55 + rnd() * 0.4];
+    });
+  },
   heart: () => cloud((u) => {
     const s = u < 0.3 ? 0.96 + rnd() * 0.06 : Math.sqrt(rnd()), p = heartCurve(rnd() * TAU, s * 8);
     return [p[0], p[1] - 20 * s, Math.sqrt(Math.max(0, 1 - s * s)) * 68 * sgn(), u < 0.3 ? 1.02 : 0.4 + rnd() * 0.4];
@@ -559,6 +570,9 @@ var en = {
     watch: "Watch",
     toothbrush: "Oral-B toothbrush",
     person: "Person",
+    figure: "Figure",
+    man: "Man",
+    woman: "Woman",
     show_map: "Show a map under the house",
     brush_guide: "Open the brushing guide when I start brushing",
     hide: "Hide these",
@@ -674,6 +688,9 @@ var nb = {
     watch: "Klokke",
     toothbrush: "Oral-B-tannbørste",
     person: "Person",
+    figure: "Figur",
+    man: "Mann",
+    woman: "Kvinne",
     show_map: "Vis kart under huset",
     brush_guide: "Åpne pusseguiden når jeg begynner å pusse",
     hide: "Skjul disse",
@@ -778,6 +795,7 @@ var ParticleBodyCard = class extends HTMLElement {
       schema: [
         { name: "phone", selector: device("mobile_app") },
         { name: "person", selector: { entity: { filter: { domain: "person" } } } },
+        { name: "figure", default: "man", selector: { select: { mode: "dropdown", options: ["man", "woman"].map((value) => ({ value, label: T.editor[value] })) } } },
         { name: "watch", selector: device("mobile_app") },
         { name: "toothbrush", selector: device("oralb") },
         { name: "hide", selector: { select: { multiple: true, options: Object.keys(VIEWS).map((value) => ({ value, label: T.names[value] })) } } },
@@ -1036,7 +1054,7 @@ var ParticleBodyCard = class extends HTMLElement {
       bpm: n("heart_rate"),
       hard,
       place: person ? T.since(place2, this.when(Date.parse(person.last_changed))) : "",
-      shape: { week, rings: [share(move, goal || 500), share(exercise, n("exercise_goal") || 30), share(stand, n("stand_goal") || 12)], sleep, phone: phone ?? 0, watch: watch ?? 0, clock: this.digits(), weight: (weight || 0) / (/lb|st/.test(weightUnit) ? 290 : 130), home: person?.state === "home", brushed, pressure: seconds, guide: guide && left > 0 },
+      shape: { woman: this.config.figure === "woman", week, rings: [share(move, goal || 500), share(exercise, n("exercise_goal") || 30), share(stand, n("stand_goal") || 12)], sleep, phone: phone ?? 0, watch: watch ?? 0, clock: this.digits(), weight: (weight || 0) / (/lb|st/.test(weightUnit) ? 290 : 130), home: person?.state === "home", brushed, pressure: seconds, guide: guide && left > 0 },
       sleep: { big: sleep ? mmss(sleep) : null, title: T.sleepTitle, unit: sleep ? T.hours : T.noSleep, note: sleep ? sleep >= 420 ? T.sleepGood : T.sleepShort : T.sleepNone, rows: [[T.deep, this.span(this.minutes("sleep_deep"))], [T.rem, this.span(this.minutes("sleep_rem"))], [T.light, this.span(this.minutes("sleep_light"))]] },
       teeth: {
         big: brushed || guide ? mmss(brushed) : null,
@@ -1146,7 +1164,7 @@ var ParticleBodyCard = class extends HTMLElement {
   }
   tags() {
     if (!this.now || !this.bodyH) return;
-    const H = this.bodyH, Y = this.bodyY, T = this.T, box = this.q(".tags"), layout = [this.views, H, Y, this.norsk].join("|");
+    const H = this.bodyH, Y = this.bodyY, T = this.T, box = this.q(".tags"), layout = [this.views, H, Y, this.norsk, this.config.figure].join("|");
     if (layout !== this.layout) {
       this.layout = layout;
       let lines = "";
@@ -1439,5 +1457,5 @@ if (!customElements.get("particle-body-card")) {
     const phone = isHealthSensor(hass, id);
     return phone ? { config: { type: "custom:particle-body-card", ...guessConfig(hass), phone } } : null;
   } });
-  console.info(`%c particle-body-card %c ${"0.1.0"} `, "background:#7de8cd;color:#030808", "background:#14211f;color:#effaf6");
+  console.info(`%c particle-body-card %c ${"0.2.0"} `, "background:#7de8cd;color:#030808", "background:#14211f;color:#effaf6");
 }
