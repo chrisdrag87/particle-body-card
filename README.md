@@ -23,7 +23,7 @@ A dashboard card for Home Assistant that shows your body as 2,600 particles. Tou
 
 ### By hand
 
-1. Download `particle-body-card.js` from the [latest release](https://github.com/chrisdrag87/particle-body-card/releases/latest) into `config/www/`.
+1. Download [`dist/particle-body-card.js`](https://github.com/chrisdrag87/particle-body-card/raw/main/dist/particle-body-card.js) into `config/www/`.
 2. Add `/local/particle-body-card.js` as a dashboard resource of the type **JavaScript module**.
 3. Reload the page.
 
